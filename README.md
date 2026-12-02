@@ -15,6 +15,7 @@ A full-stack web application that connects **Students, Alumni, Employers and Adm
 6. [API Overview](#api-overview)
 7. [Deployment Notes](#deployment-notes)
 8. [Troubleshooting](#troubleshooting)
+9. [Contributors](#contributors)
 
 ---
 
@@ -278,3 +279,9 @@ Uploaded files are served from `/uploads`.
 | Cannot log in as admin | Run `npm run seed:admin` again — it resets the password |
 | "Admin" option missing on Register | By design; admins are created only with the seed script |
 | Uploads fail | Check the `backend/uploads` folder exists and is writable (it is auto-created on start) |
+
+## Contributors
+
+- Sayma Sultana
+- Md. Fazley Rabbi
+- Tasmim Jaham Rimvy
