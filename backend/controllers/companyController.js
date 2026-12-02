@@ -1,11 +1,12 @@
 import Company from '../models/Company.js';
 import Job from '../models/Job.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Create new company profile
 // @route   POST /api/companies
 // @access  Private (Employer/Admin)
 export const createCompany = async (req, res) => {
+  console.log('\n--- DIAGNOSTIC LOG: createCompany function started ---');
   try {
     const {
       name,
@@ -25,17 +26,25 @@ export const createCompany = async (req, res) => {
       locations
     } = req.body;
 
+    console.log('1. Received data from form. Company name:', name);
+
     // Check if company name already exists
     const existingCompany = await Company.findOne({ 
       name: { $regex: new RegExp(`^${name}$`, 'i') } 
     });
     
+    // THIS IS THE MOST IMPORTANT LOG
+    console.log('2. Result of database search for existing company:', existingCompany);
+
     if (existingCompany) {
+      console.log('3. An existing company was found. Sending error to frontend.');
       return res.status(400).json({
         success: false,
         message: 'A company with this name already exists'
       });
     }
+
+    console.log('3. No existing company found. Creating new company...');
 
     const company = await Company.create({
       name,
@@ -55,6 +64,8 @@ export const createCompany = async (req, res) => {
       locations: locations || [],
       createdBy: req.user.id
     });
+    
+    console.log('4. New company created successfully in the database.');
 
     await company.populate('createdBy', 'firstName lastName email');
 
@@ -64,7 +75,7 @@ export const createCompany = async (req, res) => {
       message: 'Company profile created successfully!'
     });
   } catch (error) {
-    console.error('Create company error:', error);
+    console.error('--- DIAGNOSTIC LOG: An error occurred ---', error);
     res.status(500).json({
       success: false,
       message: error.name === 'ValidationError' 

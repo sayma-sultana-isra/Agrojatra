@@ -1,6 +1,6 @@
 import Post from '../models/Post.js';
 import Follow from '../models/Follow.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Create a new post
 // @route   POST /api/posts

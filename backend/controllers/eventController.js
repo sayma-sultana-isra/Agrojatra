@@ -1,5 +1,5 @@
 import Event from '../models/Event.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Create new event
 // @route   POST /api/events

@@ -1,6 +1,6 @@
 import Application from '../models/Application.js';
 import Job from '../models/Job.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Apply for a job
 // @route   POST /api/applications

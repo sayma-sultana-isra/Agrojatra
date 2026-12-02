@@ -1,6 +1,6 @@
 import Roadmap from '../models/Roadmap.js';
 import UserRoadmapProgress from '../models/UserRoadmapProgress.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Create a new roadmap
 // @route   POST /api/roadmaps

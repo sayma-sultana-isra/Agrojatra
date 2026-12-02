@@ -1,5 +1,5 @@
 import Follow from '../models/Follow.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Follow a user
 // @route   POST /api/follow/:userId

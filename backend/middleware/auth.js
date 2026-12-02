@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 export const protect = async (req, res, next) => {
   try {
@@ -27,6 +27,13 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({
         success: false,
         message: 'Token is not valid'
+      });
+    }
+
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: 'This account has been deactivated'
       });
     }
 

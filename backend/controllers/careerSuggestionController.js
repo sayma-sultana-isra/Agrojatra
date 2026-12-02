@@ -1,5 +1,5 @@
 import CareerSuggestion from '../models/CareerSuggestion.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // Career roadmap templates for different roles
 const CAREER_TEMPLATES = {

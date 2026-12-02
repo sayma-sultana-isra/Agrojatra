@@ -1,6 +1,6 @@
 import CompanyApplication from '../models/CompanyApplication.js';
 import Company from '../models/Company.js';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 // @desc    Apply to a company
 // @route   POST /api/company-applications
